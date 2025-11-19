@@ -7,7 +7,21 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
 
+import { useEffect } from 'react';
+import { supabase } from '../../lib/supabase';
+
 export default function HomeScreen() {
+  useEffect(() => {
+    const testConnection = async () => {
+      const { data, error } = await supabase
+        .from('non_existent_table')
+        .select('*');
+      console.log('Supabase test result:', { data, error });
+    };
+
+    testConnection();
+  }, []);
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
